@@ -9,7 +9,7 @@ const norm=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerC
 let data,images,materials,reading='full',readerSize=17,uid=null,progress={},storageOK=true,loading,openToken=0,filter='',lastId=null,mode='learn',cardIndex=0,flipped=false;
 try{readerSize=Math.min(21,Math.max(15,Number(localStorage.getItem('prep_reader_size'))||17));}catch(e){}
 let quiz={ids:[],pos:0,chosen:null,checked:false,results:{},complete:false};
-const hasAccess=()=>typeof allowedExams!=='undefined'&&allowedExams.includes('deviceConfig');
+const hasAccess=()=>typeof allowedExams!=='undefined'&&allowedExams.includes('deviceConfig11');
 const storageKey=()=>`prep_lessons_v1_${uid}_deviceConfig`;
 function stateFor(id){return progress[id]||(progress[id]={read:false,known:[],mistakes:[],best:null,attempts:0});}
 function loadLocal(){storageOK=true;try{const saved=JSON.parse(localStorage.getItem(storageKey())||'{}');progress={};if(data.lessons.some(l=>l.id===saved._lastVisited))progress._lastVisited=saved._lastVisited;for(const l of data.lessons){const p=saved[l.id];if(p&&typeof p==='object')progress[l.id]={read:p.read===true,known:Array.isArray(p.known)?p.known.filter(n=>Number.isInteger(n)&&n>=0&&n<l.cards.length):[],mistakes:Array.isArray(p.mistakes)?p.mistakes.filter(n=>Number.isInteger(n)&&n>=0&&n<l.quiz.length):[],best:Number.isInteger(p.best)?Math.max(0,Math.min(100,p.best)):null,attempts:Number.isInteger(p.attempts)?Math.max(0,p.attempts):0,bookmark:typeof p.bookmark==='string'&&/^full-\d+$/.test(p.bookmark)?p.bookmark:null};}}catch(e){progress={};storageOK=false;}}
@@ -18,7 +18,8 @@ function loadScript(src){return new Promise((resolve,reject)=>{const s=document.
 async function ensureData(){if(data)return;if(!loading)loading=(async()=>{await loadScript('data/device-lessons.js');await loadScript('data/device-lesson-images.js');await loadScript('data/device-materials.js');materials=window.PREP_DEVICE_MATERIALS;data=window.PREP_DEVICE_LESSONS;images=window.PREP_DEVICE_IMAGES;if(!data?.lessons?.length)throw new Error('Conținut indisponibil.');})().catch(e=>{loading=null;throw e;});await loading;}
 const baseOpenCourse=openCourse;
 const courseEntry=document.createElement('button');courseEntry.type='button';courseEntry.className='btn btn-primary';courseEntry.textContent='Lecții interactive';courseEntry.hidden=true;courseEntry.onclick=()=>open();document.querySelector('#screen-course .topbar').append(courseEntry);
-openCourse=function(key){courseEntry.hidden=key!=='deviceConfig';if(key==='deviceConfig'){if(hasAccess())open();return;}return baseOpenCourse(key);};
+/* Windows 11 = teorie scrisă + videoclipuri. Windows 10 = curs video (cursul din courses.js, prin course-aliases.js). */
+openCourse=function(key){courseEntry.hidden=key!=='deviceConfig11';if(key==='deviceConfig11'){if(hasAccess())open();return;}return baseOpenCourse(key==='deviceConfig'?'deviceConfig10':key);};
 async function open(){
  if(!hasAccess())return;const token=++openToken;lastId=null;filter='';
  screen.innerHTML='<div class="dl-loading"><h1>Lecții Device</h1><p>Se încarcă materialele…</p><button class="btn btn-secondary" data-home>Înapoi la examene</button></div>';showScreen(screen.id);

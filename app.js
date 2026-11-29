@@ -22,7 +22,7 @@ let recoveryMode = recoveryInUrl;
 let allowedExams = []; // examenele la care are acces utilizatorul curent
 
 /* Ordinea în care apar examenele pe dashboard */
-const EXAM_ORDER = ["python", "pythonNextGen", "databases", "deviceConfig", "networking", "html5"];
+const EXAM_ORDER = ["python", "pythonNextGen", "databases", "deviceConfig10", "deviceConfig11", "networking", "html5"];
 
 /* ---------------------------------------------------------------------
    2) STARE GLOBALĂ
@@ -630,6 +630,9 @@ async function enterApp() {
     return;
   }
   allowedExams = data.map(r => r.exam_key);
+  // Compatibilitate: accesul vechi "deviceConfig" deschide doar Windows 10; Windows 11 se acordă separat din panoul de admin
+  if (allowedExams.includes("deviceConfig")) allowedExams.push("deviceConfig10");
+  allowedExams = [...new Set(allowedExams)];
 
   // "Bine ai venit, Ion!" — numele = partea dinainte de @
   const { data: sess } = await sb.auth.getSession();
@@ -723,6 +726,18 @@ const EXAM_ICONS = {
     <line x1="21.3" y1="13.7" x2="22.2" y2="13.1"/><line x1="14.8" y1="17.9" x2="13.9" y2="18.5"/>
     <line x1="14.8" y1="13.1" x2="13.9" y2="12.5"/><line x1="21.3" y1="17.3" x2="22.2" y2="17.9"/>
   </svg>`,
+  deviceConfig10: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="2.5" y="4" width="13" height="9.5" rx="1.4"/><line x1="6.5" y1="17.5" x2="11.5" y2="17.5"/><line x1="9" y1="13.5" x2="9" y2="17.5"/>
+    <circle cx="18.5" cy="15.5" r="2.6"/><line x1="18.5" y1="11.7" x2="18.5" y2="10.6"/><line x1="18.5" y1="19.3" x2="18.5" y2="20.4"/>
+    <line x1="21.3" y1="13.7" x2="22.2" y2="13.1"/><line x1="14.8" y1="17.9" x2="13.9" y2="18.5"/>
+    <line x1="14.8" y1="13.1" x2="13.9" y2="12.5"/><line x1="21.3" y1="17.3" x2="22.2" y2="17.9"/>
+  </svg>`,
+  deviceConfig11: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="2.5" y="4" width="13" height="9.5" rx="1.4"/><line x1="6.5" y1="17.5" x2="11.5" y2="17.5"/><line x1="9" y1="13.5" x2="9" y2="17.5"/>
+    <circle cx="18.5" cy="15.5" r="2.6"/><line x1="18.5" y1="11.7" x2="18.5" y2="10.6"/><line x1="18.5" y1="19.3" x2="18.5" y2="20.4"/>
+    <line x1="21.3" y1="13.7" x2="22.2" y2="13.1"/><line x1="14.8" y1="17.9" x2="13.9" y2="18.5"/>
+    <line x1="14.8" y1="13.1" x2="13.9" y2="12.5"/><line x1="21.3" y1="17.3" x2="22.2" y2="17.9"/>
+  </svg>`,
   networking: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
     <circle cx="12" cy="5" r="2.2"/><circle cx="5" cy="17" r="2.2"/><circle cx="19" cy="17" r="2.2"/>
     <line x1="12" y1="7.2" x2="6.4" y2="15.2"/><line x1="12" y1="7.2" x2="17.6" y2="15.2"/><line x1="7.2" y1="17" x2="16.8" y2="17"/>
@@ -795,7 +810,7 @@ function renderDashboard() {
       <p>${exam.description}</p>
       <div class="exam-card-meta">
         <span>${roCount(chapterCount, "capitol", "capitole")}</span>
-        <span>${exam.hasLabs ? `${exam.QUESTIONS.filter(q=>q.type!=="lab").length} întrebări · ${exam.QUESTIONS.filter(q=>q.type==="lab").length} laburi` : roCount(total, "întrebare", "întrebări")}</span>
+        <span>${exam.hasLabs ? `${exam.QUESTIONS.filter(q=>q.type!=="lab").length} întrebări · ${ngLabSummary(exam)}` : roCount(total, "întrebare", "întrebări")}</span>
       </div>
       <div class="exam-card-actions">
         <button class="exam-card-cta" data-exam="${key}">${exam.hasLabs ? "Întrebări și laburi" : "Întrebări"} ${ARROW_ICON}</button>
@@ -1961,3 +1976,12 @@ function updateQuizSummary() {
   document.addEventListener('click', e => { if(!dock.contains(e.target)) setQuizSummaryOpen(false); });
   updateQuizSummary();
 })();
+
+/* Laburi vizibile in limba aleasa: laburile clasice au 1 sarcina, cele in stil examen au cate 10 (Task 1-10). */
+function ngLabTasks(q){try{const n=Object.keys(JSON.parse(q.starter)).length;return n>1?n:1;}catch(e){return 1;}}
+function ngLabSummary(exam){
+  const lg=window.PrepLab?.lang?.();
+  const L=exam.QUESTIONS.filter(q=>q.type==="lab"&&(!q.labSet||q.lang===lg));
+  const t=L.reduce((n,q)=>n+ngLabTasks(q),0);
+  return t>L.length?`${L.length} laburi · ${t} sarcini`:`${L.length} laburi`;
+}

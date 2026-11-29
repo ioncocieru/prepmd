@@ -6,7 +6,7 @@
 (function () {
   "use strict";
   const PASS = 700;
-  const CODES = { python: "PY", databases: "DB", deviceConfig: "DC", networking: "NW", html5: "WEB" };
+  const CODES = { python: "PY", databases: "DB", deviceConfig: "DC", deviceConfig10: "W10", deviceConfig11: "W11", pythonNextGen: "NG", networking: "NW", html5: "WEB" };
   const blankProfile = () => ({ first: "", last: "", avatar: "", updated: 0 });
   const P = { uid: null, email: "", exams: {}, profile: blankProfile(), ready: false, courseKey: null };
   let syncTimer = null;
@@ -391,7 +391,20 @@
       const floor = window.PrepPortal?.adjustments?.[k] || {};
       const qa = Math.min(q.total, Math.max(q.answered, floor.questions || 0));
       const ca = Math.min(c.total, Math.max(c.watched, floor.courses || 0));
-      box.innerHTML = bar("Întrebări parcurse", qa, q.total) + (c.total ? bar("Curs vizionat", ca, c.total) : "") + chips;
+      const em = getExam(k), pm = p.questions;
+      if (em.hasLabs) {
+        const lg = window.PrepLab?.lang?.(), ok = (x) => !x.labSet || x.lang === lg;
+        const L = em.QUESTIONS.filter((x) => x.type === "lab" && ok(x)), Q = em.QUESTIONS.filter((x) => x.type !== "lab");
+        const cnt = (a) => a.filter((x) => pm[x.id] !== undefined).length;
+        box.innerHTML = bar("Întrebări parcurse", cnt(Q), Q.length) + bar("Laburi parcurse", cnt(L), L.length) + chips;
+      } else if (k === "deviceConfig11") {
+        let rd = 0;
+        try {
+          const sv = JSON.parse(localStorage.getItem("prep_lessons_v1_" + P.uid + "_deviceConfig") || "{}");
+          rd = Object.keys(sv).filter((id) => id !== "_lastVisited" && sv[id] && sv[id].read === true).length;
+        } catch (e) {}
+        box.innerHTML = bar("Întrebări parcurse", qa, q.total) + bar("Curs parcurs (lecții)", Math.min(21, rd), 21) + chips;
+      } else box.innerHTML = bar("Întrebări parcurse", qa, q.total) + (c.total ? bar("Curs vizionat", ca, c.total) : "") + chips;
       const actions = card.querySelector(".exam-card-actions");
       actions ? actions.before(box) : card.appendChild(box);
     });
@@ -523,6 +536,9 @@
     });
     return out;
   } };
+
+  /* starea întrebărilor (1 = corect, 0 = greșit la ultima încercare) pentru setup-progress.js */
+  window.PrepQuestions = { map(k) { return P.ready ? ex(k).questions : null; } };
 
   /* obiectiv zilnic + plan (goal.js): salvate în profil, deci pe orice dispozitiv */
   const todayKey = () => new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Chisinau" }).format(new Date());

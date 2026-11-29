@@ -13,76 +13,66 @@ function calculateAttemptScore(qs) {
  const lPoints=labs.length?Math.round(labs.reduce((n,q)=>n+labRatio(q),0)/labs.length*lMax):0;
  return {points:qPoints+lPoints,qPoints,lPoints,qMax,lMax,components:{kind,questions:{total:questions.length,correct},labs:labs.map(q=>({id:q.id,ratio:labRatio(q)}))}};
 }
-function nextGenEligible(){return getExam('pythonNextGen').QUESTIONS.filter(q=>state.nextGenKind==='labs'?q.type==='lab':state.nextGenKind==='questions'?q.type!=='lab':true);}
-function nextGenChosen(){return nextGenEligible().filter(q=>state.nextGenSelection?.has(q.id));}
+function ngLang(){try{return localStorage.getItem('prep-lab-lang')==='en'?'en':'ro';}catch{return 'ro';}}
+/* Next Generation foloseste acelasi setup ca celelalte examene: capitole, apoi cate intrebari si cate laburi, apoi modul. */
+function nextGenPool(){
+ const exam=getExam('pythonNextGen'),lg=ngLang();
+ return exam.QUESTIONS.filter(q=>!q.labSet||q.lang===lg);
+}
 function configureNextGenSetup(){
  const isNG=state.currentExamKey==='pythonNextGen',screen=document.getElementById('screen-setup');
- screen.classList.toggle('ng-setup',isNG);
- document.getElementById('chapter-list').closest('.setup-panel').hidden=isNG;
- let picker=document.getElementById('ng-kind'),selection=document.getElementById('ng-selection');
- if(!picker){
-  picker=document.createElement('section');picker.id='ng-kind';picker.className='ng-mode-picker';
-  const modes=[['combined','layers','Întrebări + laburi','Exersează teoria și codul.','700 + 300 puncte'],['questions','questions','Doar întrebări','Exersează conceptele.','1000 de puncte'],['labs','code','Doar laburi','Scrie și testează cod.','1000 de puncte']];
-  const icons={layers:'<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>',questions:'<path d="M8 3h10a2 2 0 0 1 2 2v16H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h2V3Z"/><path d="M9 9h7M9 13h7M9 17h4"/>',code:'<path d="m8 6-6 6 6 6m8-12 6 6-6 6m-3-15-2 18"/>'};
-  picker.innerHTML='<div class="ng-section-heading"><span class="ng-step-number">01</span><div><h2>Tipul testului</h2><p>Alege întrebări, laburi sau ambele.</p></div></div><div class="ng-mode-grid">'+modes.map(([value,ico,title,desc,score])=>`<label><input type="radio" name="ng-kind" value="${value}" ${value==='combined'?'checked':''}><span class="ng-kind-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">${icons[ico]}</svg></span><span class="ng-kind-check" aria-hidden="true">✓</span><strong>${title}</strong><span class="ng-kind-desc">${desc}</span><span class="ng-kind-footer">${score}</span></label>`).join('')+'</div>';
-  document.querySelector('.setup-layout').prepend(picker);
-  selection=document.createElement('section');selection.id='ng-selection';selection.className='ng-selection-panel';picker.after(selection);
-  picker.addEventListener('change',e=>{if(e.target.name==='ng-kind'){state.nextGenKind=e.target.value;renderNextGenSelection();}});
+ screen.classList.remove('ng-setup');
+ document.getElementById('ng-kind')?.remove();document.getElementById('ng-selection')?.remove();
+ document.getElementById('chapter-list').closest('.setup-panel').hidden=false;
+ let box=document.getElementById('ng-lab-block');
+ const qHead=document.querySelector('#screen-setup .setup-panel-side > h2');
+ if(!isNG){box?.remove();if(qHead)qHead.textContent='2. Câte întrebări?';return;}
+ state.nextGenKind='combined';state.nextGenSelection=new Set();state.ngCountDirty=false;
+ if(qHead)qHead.textContent='2. Câte întrebări?';
+ document.getElementById('setup-exam-desc').textContent='Python cu întrebări și laburi interactive. Alege capitolele, câte întrebări și câte laburi vrei.';
+ if(!box){
+  box=document.createElement('div');box.id='ng-lab-block';
+  document.getElementById('count-hint').after(box);
  }
- picker.hidden=!isNG;selection.hidden=!isNG;
- if(!isNG)return;
- state.ngExcludedChapters=new Set();
- state.nextGenSelection=new Set(getExam('pythonNextGen').QUESTIONS.map(q=>q.id));
- state.nextGenKind=picker.querySelector('input:checked').value;
- const exam=getExam('pythonNextGen');document.getElementById('setup-question-total').textContent=`${exam.QUESTIONS.filter(q=>q.type!=='lab').length} întrebări · ${exam.QUESTIONS.filter(q=>q.type==='lab').length} laburi`;
- renderNextGenSelection();
-}
-function renderNextGenSelection(){
- const panel=document.getElementById('ng-selection'),exam=getExam('pythonNextGen'),pool=nextGenEligible();
- const chapters=exam.CHAPTERS.filter(ch=>pool.some(q=>q.chapter===ch.id));
- panel.innerHTML=`<div class="ng-section-heading"><span class="ng-step-number">02</span><div><h2>Conținutul testului</h2><p>Alege capitolele și câte exerciții vrei.</p></div></div>
- <details class="ng-chapter-details"><summary>Alege capitolele</summary><div class="ng-chapter-filters">${chapters.map(ch=>`<label class="ng-chapter-chip"><input type="checkbox" data-ng-chapter="${escapeHtml(ch.id)}"><span>${escapeHtml(ch.name)}</span><small>${pool.filter(q=>q.chapter===ch.id).length}</small></label>`).join('')}</div></details>
- <div class="ng-quick-pick"><div><strong>Numărul de exerciții</strong><span>Alege câte exerciții vrei, apoi apasă „Aplică”.</span></div><div class="ng-quick-controls">${state.nextGenKind!=='labs'?`<label>Câte întrebări?<input id="ng-theory-count" type="number" min="1" max="${pool.filter(q=>q.type!=='lab').length}" value="${pool.filter(q=>q.type!=='lab'&&state.nextGenSelection.has(q.id)).length}" inputmode="numeric"></label>`:''}${state.nextGenKind!=='questions'?`<label>Câte laburi?<input id="ng-lab-count" type="number" min="1" max="${pool.filter(q=>q.type==='lab').length}" value="${pool.filter(q=>q.type==='lab'&&state.nextGenSelection.has(q.id)).length}" inputmode="numeric"></label>`:''}<button class="btn btn-secondary" id="ng-random-pick" type="button">Aplică</button></div></div>
- <details class="ng-manual-picker"><summary><span>Alege individual întrebările și laburile</span><span class="ng-selected-pill" id="ng-picked-total"></span></summary><div class="ng-list-tools"><label class="ng-search-wrap"><span class="sr-only">Caută un exercițiu</span><input id="ng-question-search" type="search" placeholder="Caută după text, capitol sau număr…"></label><div><button class="link-btn" type="button" id="ng-pick-all">Selectează tot</button><button class="link-btn" type="button" id="ng-pick-none">Deselectează tot</button></div></div><div class="ng-question-picker" id="ng-question-picker"></div><p class="muted small" id="ng-search-empty" hidden>Nu am găsit exerciții pentru această căutare.</p></details>
- <div class="ng-session-preview" aria-live="polite"><div><span>SELECTATE</span><strong id="ng-session-count"></strong><p id="ng-session-points"></p></div><div class="ng-pass-chip"><b>700</b><span>prag de trecere<br>din 1000 de puncte</span></div></div>
- <p class="ng-selection-error" id="ng-selection-error" role="status" hidden></p>`;
- const list=panel.querySelector('#ng-question-picker');
- pool.forEach(q=>{const pos=exam.QUESTIONS.filter(x=>(x.type==='lab')===(q.type==='lab')).indexOf(q)+1;const ch=exam.CHAPTERS.find(c=>c.id===q.chapter);const row=document.createElement('label');row.className='ng-question-choice';row.dataset.search=(q.id+' '+pos+' '+(q.title||'')+' '+q.question+' '+ch?.name).toLocaleLowerCase();row.innerHTML=`<input type="checkbox" data-ng-question="${escapeHtml(q.id)}"><span class="ng-question-number">${q.type==='lab'?'&lt;/&gt;':String(pos).padStart(2,'0')}</span><span><strong>${escapeHtml(q.type==='lab'?(q.title||q.question):q.question)}</strong><small>${q.type==='lab'?'Lab Python':typeLabel(q.type)} · ${escapeHtml(ch?.name||'')}</small></span>`;list.append(row);});
- panel.onchange=handleNextGenSelectionChange;
- panel.querySelector('#ng-pick-all').onclick=()=>{state.ngExcludedChapters.clear();pool.forEach(q=>state.nextGenSelection.add(q.id));updateNextGenSelection();};
- panel.querySelector('#ng-pick-none').onclick=()=>{pool.forEach(q=>state.nextGenSelection.delete(q.id));updateNextGenSelection();};
- panel.querySelector('#ng-question-search').oninput=e=>{const term=e.target.value.trim().toLocaleLowerCase();let found=0;list.querySelectorAll('.ng-question-choice').forEach(row=>{row.hidden=!row.dataset.search.includes(term);if(!row.hidden)found++;});panel.querySelector('#ng-search-empty').hidden=found>0;};
- panel.querySelector('#ng-random-pick').onclick=()=>{
-  const chapterPool=pool.filter(q=>!state.ngExcludedChapters.has(q.chapter)); const groups=[['ng-theory-count',chapterPool.filter(q=>q.type!=='lab')],['ng-lab-count',chapterPool.filter(q=>q.type==='lab')]];
-  const sizes=groups.map(([id,items])=>{const field=panel.querySelector('#'+id);if(!field)return 0;const n=Number(field.value);if(!Number.isInteger(n)||n<1||n>items.length){field.setCustomValidity(`Alege un număr întreg între 1 și ${items.length}.`);field.reportValidity();return null;}field.setCustomValidity('');return n;});
-  if(sizes.includes(null))return false;
-  state.ngCountDirty=false;
-  pool.forEach(q=>state.nextGenSelection.delete(q.id));groups.forEach(([,items],i)=>sample(items,sizes[i]).forEach(q=>state.nextGenSelection.add(q.id)));updateNextGenSelection();return true;
+ box.innerHTML=`<h2 class="mt">3. Câte laburi?</h2>
+ <div class="ng-lang" role="radiogroup" aria-label="Limba laburilor"><span>Limba laburilor</span><div class="sp-segs">${['ro','en'].map(l=>`<button type="button" role="radio" class="sp-seg${ngLang()===l?' is-on':''}" aria-checked="${ngLang()===l}" data-ng-lang="${l}">${l==='ro'?'Română':'English'}</button>`).join('')}</div></div>
+ <div class="count-control"><input type="range" id="ng-lab-range" min="0" max="1" step="1" value="3"><div class="count-readout"><span id="ng-lab-value">3</span> laburi</div></div>
+ <p class="muted small" id="ng-lab-hint"></p>`;
+ const lab=box.querySelector('#ng-lab-range');
+ lab.oninput=()=>{document.getElementById('ng-lab-value').textContent=lab.value;updateCountRangeBounds();};
+ const q=document.getElementById('question-count-range'),pool0=questionsForChapters(getExam('pythonNextGen'),state.selectedChapters),nq0=pool0.filter(x=>x.type!=='lab').length,nl0=pool0.length-nq0;
+ q.max=Math.max(nq0,1);q.value=Math.min(20,nq0);lab.max=Math.max(nl0,1);lab.value=Math.min(3,nl0);
+ box.onclick=e=>{
+  const b=e.target.closest('[data-ng-lang]');if(!b)return;
+  try{localStorage.setItem('prep-lab-lang',b.dataset.ngLang);}catch{}
+  window.PrepLabI18n?.apply();
+  box.querySelectorAll('[data-ng-lang]').forEach(x=>{const on=x.dataset.ngLang===b.dataset.ngLang;x.classList.toggle('is-on',on);x.setAttribute('aria-checked',String(on));});
+  renderChapterList();updateCountRangeBounds();window.PrepPool?.refresh?.();
  };
- panel.querySelectorAll('input[type="number"]').forEach(f=>f.oninput=()=>{f.setCustomValidity('');state.ngCountDirty=true;});
- state.ngCountDirty=false;
- updateNextGenSelection();
+ const exam=getExam('pythonNextGen');
+ document.getElementById('setup-question-total').textContent=`${exam.QUESTIONS.filter(q=>q.type!=='lab').length} întrebări · ${nextGenPool().filter(q=>q.type==='lab').length} laburi`;
+ updateCountRangeBounds();
 }
-function handleNextGenSelectionChange(e){
- const el=e.target,pool=nextGenEligible();
- if(el.type==='number')return;
- if(el.dataset.ngQuestion){if(el.checked){state.nextGenSelection.add(el.dataset.ngQuestion);const q=pool.find(q=>q.id===el.dataset.ngQuestion);if(q)state.ngExcludedChapters.delete(q.chapter);}else state.nextGenSelection.delete(el.dataset.ngQuestion);}
- if(el.dataset.ngChapter){el.checked?state.ngExcludedChapters.delete(el.dataset.ngChapter):state.ngExcludedChapters.add(el.dataset.ngChapter);pool.filter(q=>q.chapter===el.dataset.ngChapter).forEach(q=>el.checked?state.nextGenSelection.add(q.id):state.nextGenSelection.delete(q.id));}
- updateNextGenSelection();
+/* Compatibilitate: selectia veche pe exercitii nu mai exista; startQuiz o cere doar ca sa afle ce a fost ales. */
+function updateNextGenSelection(){}
+function renderNextGenSelection(){}
+/* Alege exercitiile pentru sesiune din capitolele, filtrul si limba selectate, dupa cele doua slidere. */
+function prepareNextGenSession(){
+ const pool=questionsForChapters(getExam('pythonNextGen'),state.selectedChapters).filter(q=>!q.labSet||q.lang===ngLang());
+ const qs=pool.filter(q=>q.type!=='lab'),ls=pool.filter(q=>q.type==='lab');
+ const nq=Math.min(qs.length,Number(document.getElementById('question-count-range').value)||0),nl=Math.min(ls.length,Number(document.getElementById('ng-lab-range')?.value)||0);
+ if(nq+nl===0)return false;
+ state.nextGenKind=nq&&nl?'combined':nl?'labs':'questions';
+ state.nextGenSelection=new Set([...sample(qs,nq),...sample(ls,nl)].map(q=>q.id));
+ return true;
 }
-function updateNextGenSelection(){
- const panel=document.getElementById('ng-selection');if(!panel||state.currentExamKey!=='pythonNextGen')return;
- const pool=nextGenEligible(),chosen=nextGenChosen(),qc=chosen.filter(q=>q.type!=='lab').length,lc=chosen.length-qc;
- panel.querySelectorAll('[data-ng-question]').forEach(el=>{el.checked=state.nextGenSelection.has(el.dataset.ngQuestion);el.closest('label').classList.toggle('selected',el.checked);});
- panel.querySelectorAll('[data-ng-chapter]').forEach(el=>{const items=pool.filter(q=>q.chapter===el.dataset.ngChapter),n=items.filter(q=>state.nextGenSelection.has(q.id)).length;el.checked=n===items.length;el.indeterminate=n>0&&n<items.length;el.closest('label').classList.toggle('selected',n>0);});
- if(!state.ngCountDirty){const qInput=panel.querySelector('#ng-theory-count'),lInput=panel.querySelector('#ng-lab-count');if(qInput)qInput.value=qc;if(lInput)lInput.value=lc;}
- const count=[qc?`${qc} întrebări`:'',lc?`${lc} laburi`:''].filter(Boolean).join(' + ')||'Niciun exercițiu selectat';
- panel.querySelector('#ng-session-count').textContent=count;panel.querySelector('#ng-picked-total').textContent=`${chosen.length} / ${pool.length}`;
- panel.querySelector('#ng-session-points').textContent=state.nextGenKind==='combined'?'Până la 700 de puncte din întrebări + 300 din laburi.':'Sesiunea aleasă este normalizată la 1000 de puncte.';
- const valid=state.nextGenKind==='combined'?qc>0&&lc>0:chosen.length>0;
- const error=panel.querySelector('#ng-selection-error');error.hidden=valid;error.textContent=state.nextGenKind==='combined'?'Pentru o sesiune combinată, selectează cel puțin o întrebare și un lab. Sau alege unul dintre modurile separate.':'Selectează cel puțin un exercițiu pentru a începe.';
- document.getElementById('start-quiz-btn').disabled=!valid;document.getElementById('setup-warning').hidden=true;
-}
+function nextGenEligible(){return getExam('pythonNextGen').QUESTIONS.filter(q=>state.nextGenKind==='labs'?q.type==='lab':state.nextGenKind==='questions'?q.type!=='lab':true);}
+function nextGenChosen(){return nextGenEligible().filter(q=>state.nextGenSelection?.has(q.id));}
+const __startQuizBase=startQuiz;
+startQuiz=function(){
+ if(state.currentExamKey==='pythonNextGen'&&!prepareNextGenSession())return;
+ return __startQuizBase.apply(this,arguments);
+};
 
 function runPythonLab(q,source,action='check') {
  return new Promise((resolve,reject)=>{
@@ -155,14 +145,11 @@ window.nextGenTourSteps=function(){
  };
  return [
  {prepare:dash,target:'[data-exam="pythonNextGen"]',title:'Python Next Generation',html:'<p>Ai acces la acest examen. De aici deschizi <strong>întrebări și laburi Python</strong>. Poți învăța teoria separat sau poți scrie cod.</p>'},
- {prepare:setup,target:'#ng-kind label:has([value="combined"])',title:'Simularea completă',html:'<p>Alege <strong>Întrebări + laburi</strong> pentru ambele secțiuni. Întrebările valorează până la 700 de puncte, laburile până la 300. Ai nevoie de minimum 700 din 1000.</p>'},
- {prepare:setup,target:'#ng-kind label:has([value="questions"])',title:'Doar întrebări',html:'<p>Aici exersezi întrebările fără editorul de cod. Secțiunea este normalizată la <strong>1000 de puncte</strong>.</p>'},
- {prepare:setup,target:'#ng-kind label:has([value="labs"])',title:'Doar laburi',html:'<p>Alege această variantă când vrei să scrii și să testezi Python. Laburile însumează <strong>1000 de puncte</strong> în acest mod.</p>'},
- {prepare:()=>{setup();document.querySelector('.ng-chapter-details').open=true;},target:'.ng-chapter-filters',title:'Alege capitolele tale',html:'<p>Bifează sau debifează capitolele. Selecția se aplică doar întrebărilor și laburilor din modul ales. Un capitol bifat parțial păstrează exercițiile alese individual.</p>'},
- {prepare:setup,target:'.ng-quick-pick',title:'O sesiune mai scurtă',html:'<p>Introdu câte întrebări și câte laburi vrei, apoi apasă <strong>Aplică</strong>. Aceasta înlocuiește selecția curentă cu exerciții din capitolele selectate în modul ales.</p>'},
- {prepare:()=>{setup();document.querySelector('.ng-manual-picker').open=true;},target:'.ng-manual-picker',title:'Alege exact ce vrei să rezolvi',html:'<p>Deschide lista, caută după text sau număr și bifează exercițiile dorite. Rezumatul arată câte ai ales. Pentru modul combinat ai nevoie de cel puțin o întrebare și un lab.</p>'},
+ {prepare:setup,target:'#chapter-list',title:'1. Alege capitolele',html:'<p>Bifează domeniile la care vrei să exersezi. Fiecare rând arată câte întrebări și câte laburi ai parcurs deja.</p>'},
+ {prepare:setup,target:'#question-count-range',title:'2. Câte întrebări?',html:'<p>Trage de slider ca să alegi numărul de întrebări. Poți coborî la 0 dacă vrei să lucrezi doar laburi.</p>'},
+ {prepare:setup,target:'#ng-lab-block',title:'3. Câte laburi?',html:'<p>Alege limba laburilor și câte laburi vrei. Cu întrebări și laburi împreună, simularea are 700 de puncte pe întrebări și 300 pe laburi; ai nevoie de minimum 700 din 1000.</p>'},
  {prepare:setup,target:'.mode-toggle',title:'Exersezi sau te testezi?',html:'<p>În <strong>Mod exercițiu</strong> poți verifica soluția imediat. În <strong>Mod examen</strong> poți rula codul pentru depanare, dar verificările de punctaj apar doar la final.</p>'},
- {prepare:setup,target:'#start-quiz-btn',title:'De aici pornești',html:'<p>După alegerea modului, apasă <strong>Începe testul</strong>. Urmează acum o demonstrație a editorului: <strong>nu pornește un test real și nu modifică progresul</strong>.</p>'},
+ {prepare:setup,target:'#start-quiz-btn',title:'De aici pornești',html:'<p>După ce ai ales capitolele, numărul de exerciții și modul, apasă <strong>Începe testul</strong>. Urmează acum o demonstrație a editorului: <strong>nu pornește un test real și nu modifică progresul</strong>.</p>'},
  {prepare:lab,target:'.ng-task-description',title:'1. Citește cerința',html:'<p>În stânga găsești taskul. Respectă numele funcției, tipul rezultatului și toate condițiile. În lista de mai jos poți reveni la oricare lab din sesiune.</p>'},
  {prepare:lab,target:'.ng-editor-pane .CodeMirror',title:'2. Scrie codul aici',html:'<p>Editorul colorează Python, numerotează liniile și păstrează indentarea. <strong>Tab</strong> adaugă 4 spații; <strong>Shift + Tab</strong> retrage indentarea; <strong>Ctrl + Z</strong> anulează modificarea. <strong>Ctrl + Space</strong> arată completări.</p>'},
  {prepare:lab,target:'.ng-editor-tools',title:'Editorul, pe gustul tău',html:'<p>Poți mări textul, extinde editorul pe ecran, deschide ajutorul sau reveni la codul inițial. Resetarea cere confirmare și afectează doar labul curent.</p>'},

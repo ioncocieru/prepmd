@@ -1,0 +1,19 @@
+PREP. - VERSIUNEA FINALA (29.11.2026)
+Copiază conținutul acestui arhiv peste folderul site-ului (prepmd.online), păstrând structura de foldere. Se înlocuiesc fișierele existente; nu șterge nimic.
+
+FISIERE (toate în rădăcina site-ului, dacă nu e indicat folderul):
+ index.html, app.js, portal.js, progress.js, shop.js, reviews.js, nextgen.js, device-lessons.js
+ announce.js, course-aliases.js, exam-badges.js, nextgen-lab.js, old-labs-i18n.js, prep-v3.css, setup-progress.js
+ data/device-split.js, data/official-domains.js, data/python-nextgen-examlabs.js
+ assets/exam-badges/win10.svg, win11.svg
+ assets/python-nextgen/exam-worker.js, exam-worker.py
+
+app.js: dacă ai modificat tu app.js între timp, schimbă doar linia
+  if (allowedExams.includes("deviceConfig")) allowedExams.push("deviceConfig10");
+(după allowedExams = data.map(r => r.exam_key); în enterApp).
+
+TREBUIE SA EXISTE PE SITE (le ai deja, nu sunt în arhiv):
+ assets/video-gleb.mp4, assets/video-ionut.mp4, assets/reviews/parere1.mp4, assets/exam-badges/device.webp, assets/logo.png
+
+SUPABASE (SQL Editor, o singură dată): vezi supabase.sql
+Apoi: Ctrl+F5 pe site.
