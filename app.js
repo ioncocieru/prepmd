@@ -1,6 +1,6 @@
 /* =====================================================================
    ITS PREP — app.js
-   Aplicație de pregătire pentru examenele Certiport IT Specialist.
+   Aplicație de pregătire pentru examenele Certiport.
    Interfața testului rulează în browser; autentificarea și accesul folosesc Supabase.
 
    MODIFICĂRI FAȚĂ DE VERSIUNEA ANTERIOARĂ:

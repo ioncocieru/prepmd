@@ -51,12 +51,12 @@
   const fan = () => ["python", "databases", "networking", "deviceConfig", "html5"].map(k => `<span class="sh-fan-i">${art(k, 44)}</span>`).join("");
 
   const markup = () => `
-    <ol class="sh-steps" aria-label="Pașii comenzii"><li class="is-on"><b>1</b>Alegi examenele</li><li><b>2</b><span>Plătești<span class="cardonly"> cu cardul</span></span></li><li><b>3</b>Acces automat</li></ol>
+    <ol class="sh-steps" aria-label="Pașii comenzii"><li class="is-on"><b>1</b><span>Alegi examenele</span></li><li><b>2</b><span>Plătești<span class="cardonly"> cu cardul</span></span></li><li><b>3</b><span>Acces automat</span></li></ol>
     <div class="sh-layout">
       <div class="sh-left">
         <button type="button" class="sh-bundle" data-bundle>
           <span class="sh-fan">${fan()}</span>
-          <span class="sh-bundle-tx"><em>Recomandat pentru nota 10</em><strong>Pachet complet · toate cele 7 examene</strong><span class="sh-bundle-pr"><b class="sh-b-eur"></b><s class="sh-b-old"></s><small class="sh-b-lei"></small></span></span>
+          <span class="sh-bundle-tx"><em>Recomandat pentru nota 10</em><strong>Pachet complet · 7 examene</strong><span class="sh-bundle-why">În loc de ~3 necesare. Economisești ≈ 500 lei și poți schimba modulul oricând (nu-ți place Python? treci pe HTML5).</span><span class="sh-bundle-pr"><b class="sh-b-eur"></b><s class="sh-b-old"></s><small class="sh-b-lei"></small></span></span>
           <span class="sh-bundle-cta"><span class="sh-cta-off">Alege pachetul</span><span class="sh-cta-on">✓ Pachet ales · apasă pentru a anula</span></span>
         </button>
         <p class="sh-or">sau alege examenele separat</p>
@@ -74,10 +74,11 @@
         <ul class="sh-lines"></ul>
         <div class="sh-reco" hidden></div>
         <div class="sh-total"><span class="sh-count">Alege cel puțin un examen</span><b class="sh-sum">0,00 €</b><span class="sh-lei"></span></div>
+        <label class="sh-consent cardonly"><input type="checkbox" class="sh-ok"><span>Sunt de acord cu <a href="termeni-si-conditii.html" target="_blank">Termenii</a> și cer activarea imediată a accesului digital. Știu că după plată nu se mai acordă rambursare.</span></label>
         <button type="button" class="sh-pay" disabled><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg><span class="sh-pay-t">Plătește cu cardul</span></button>
         <p class="sh-err" role="alert" hidden></p>
         <div class="sh-cards cardonly">${VISA}${MC}<span>Plată securizată prin Creem</span></div>
-        <ul class="sh-trust"><li>Accesul se activează automat, în câteva secunde</li><li class="cardonly">Datele cardului nu trec prin Prep.</li><li>Totalul se calculează singur, într-o singură plată</li></ul>
+        <ul class="sh-trust"><li>Accesul se activează automat, în câteva secunde</li><li class="cardonly">Datele cardului nu trec prin Prep.</li><li class="cardonly">Fără rambursare după activarea accesului</li><li>Totalul se calculează singur, într-o singură plată</li></ul>
         <p class="sh-help">Plata cash este posibilă doar în Bălți. Ai o problemă? Scrie-ne pe Telegram: <a class="sh-tg" href="https://t.me/prepadm" target="_blank" rel="noopener noreferrer">@prepadm</a></p>
       </aside>
     </div>`;
@@ -114,12 +115,12 @@
       root.querySelector(".sh-sum").textContent = eur(t.eur);
       root.querySelector(".sh-lei").textContent = n ? `${lei(t.lei)}` : "";
       const pay = root.querySelector(".sh-pay");
-      pay.disabled = !n;
+      const ok = root.querySelector(".sh-ok"); pay.disabled = !n || (on && ok && !ok.checked);
       root.querySelector(".sh-pay-t").textContent = on ? (n ? `Plătește ${eur(t.eur)} cu cardul` : "Plătește cu cardul") : "Continuă pe Telegram";
       const reco = root.querySelector(".sh-reco");
       if (n && n < 3 && fr >= 3) {
         reco.hidden = false;
-        reco.innerHTML = `<b>Pentru nota 10 ai nevoie de 3 certificate.</b> Pachetul complet costă ${eur(c.bundle)} (${lei(c.bundleLei)}) pentru toate cele 7 examene, în loc de ${lei(c.singleLei * 3)} pentru trei separat.<button type="button" class="sh-all">Treci la pachetul complet</button>`;
+        reco.innerHTML = `<b>Pachetul complet: 7 examene, nu doar 3.</b> Economisești ≈ 500 lei (${eur(c.bundle)} în loc de ${lei(c.singleLei * 3)}). Poți schimba modulul oricând.<button type="button" class="sh-all">Treci la pachetul complet</button>`;
       } else reco.hidden = true;
       root.querySelector(".sh-err").hidden = true;
     });
@@ -133,6 +134,7 @@
       if (card && card.classList.contains("partial")) { window.open(tgUrl(`Bună! Am deja o parte din acest examen și vreau să obțin restul: ${card.querySelector("strong").textContent}.\nEmailul contului meu: ${email()}`), "_blank", "noopener,noreferrer"); return; }
       if (e.target.closest("[data-bundle]") && calc(sel().length).bundle) { chosen = new Set(); paint(); return; }   /* a doua apăsare pe pachet îl deselectează */
       if (e.target.closest(".sh-all,[data-bundle]")) { chosen = new Set(free().map(m => m.key)); paint(); return; }
+      if (e.target.closest(".sh-ok")) { paint(); return; }
       const pay = e.target.closest(".sh-pay");
       if (!pay) return;
       const on = typeof window.prepPayEnabled === "function" && window.prepPayEnabled();

@@ -245,7 +245,7 @@
       extra = "";
     }
     $("#cert-paper").innerHTML = `
-      <div class="cert-band"><img src="assets/logo.png" alt="Prep." class="cert-logo"><span>Platformă de pregătire IT Specialist</span></div>
+      <div class="cert-band"><img src="assets/logo.png" alt="Prep." class="cert-logo"><span>Platformă de pregătire Certiport</span></div>
       <div class="cert-body">
         <div class="cert-kicker">Certificat de parcurgere</div>
         <div class="cert-sub">${title} · ${escapeHtml(exam.name)}</div>
