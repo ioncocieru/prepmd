@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ro"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plata comenzii · Prep.</title><meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:"IBM Plex Sans",system-ui,sans-serif;color:#0f172a;background:#f3f6fc;min-height:100vh;display:flex;flex-direction:column}
+.top{background:radial-gradient(120% 160% at 0% 0%,#1d3a8a,#0f1d44 55%,#0a1230);color:#fff;padding:22px 20px 96px}
+.wrap{max-width:640px;margin:0 auto}
+.brand{color:#fff;text-decoration:none;font-weight:700;font-size:24px}.brand span{color:#6ea0ff}
+.main{flex:1;margin-top:-72px;padding:0 16px 40px}
+.card{background:#fff;border:1px solid #dfe5f0;border-radius:8px;padding:34px 28px;text-align:center}
+.ic{width:84px;height:84px;margin:0 auto 18px}
+.ic svg{width:100%;height:100%;display:block}
+.ring{fill:none;stroke:#cfd8ea;stroke-width:6}
+.spin .arc{fill:none;stroke:#2f6bff;stroke-width:6;stroke-linecap:round;stroke-dasharray:60 200;transform-origin:50% 50%;animation:r 1s linear infinite}
+@keyframes r{to{transform:rotate(360deg)}}
+.ok .disc{fill:#1f8a4c;transform-origin:50% 50%;animation:pop .45s cubic-bezier(.2,1.4,.4,1) both}
+.ok .tick{fill:none;stroke:#fff;stroke-width:6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:50;stroke-dashoffset:50;animation:dr .4s .35s ease forwards}
+@keyframes pop{from{transform:scale(.3);opacity:0}}@keyframes dr{to{stroke-dashoffset:0}}
+.warn .disc{fill:#f59e0b}.warn .mark{stroke:#fff;stroke-width:6;stroke-linecap:round}
+h1{margin:0 0 8px;font-size:26px;letter-spacing:-.01em}
+p{margin:0 0 6px;line-height:1.6;color:#475569}
+.items{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:20px 0 4px}
+.it{display:flex;align-items:center;gap:10px;background:#f3f6fc;border:1px solid #e1e8f4;border-radius:12px;padding:8px 14px 8px 8px;font-weight:600;font-size:14px;text-align:left}
+.it svg{display:block}
+.btn{display:inline-block;margin-top:22px;background:#1d4ed8;color:#fff;border-radius:12px;padding:14px 26px;text-decoration:none;font-weight:700;font-size:16px;box-shadow:0 8px 18px rgba(29,78,216,.3)}
+.btn.alt{background:#fff;color:#0f172a;border:1px solid #cfd8ea;box-shadow:none;margin-left:8px}
+.steps{list-style:none;margin:26px 0 0;padding:20px 0 0;border-top:1px solid #edf1f8;display:grid;gap:12px;text-align:left;font-size:14px;color:#475569}
+.steps li{display:flex;gap:12px;align-items:flex-start}
+.steps b{flex:0 0 26px;height:26px;border-radius:50%;background:#e6edfb;color:#1d4ed8;display:grid;place-items:center;font-size:13px}
+.steps li.done b{background:#16a34a;color:#fff}
+.foot{max-width:640px;margin:22px auto 0;text-align:center;font-size:13px;color:#64748b;line-height:1.7}
+.foot a{color:#1d4ed8}
+.cards{display:flex;justify-content:center;gap:8px;align-items:center;margin-bottom:10px}.cards svg{width:48px;height:30px}
+</style></head><body>
+<div class="top"><div class="wrap"><a class="brand" href="https://prepmd.online/">Prep<span>.</span></a></div></div>
+<div class="main"><div class="wrap">
+ <div class="card" id="card"></div>
+ <div class="foot">
+  <div class="cards"><svg viewBox="0 0 48 30"><rect width="48" height="30" rx="4" fill="#fff" stroke="#d9dde5"/><text x="24" y="20.5" text-anchor="middle" font-family="Arial" font-style="italic" font-weight="800" font-size="15" fill="#1a1f71">VISA</text></svg><svg viewBox="0 0 48 30"><rect width="48" height="30" rx="4" fill="#fff" stroke="#d9dde5"/><circle cx="19" cy="15" r="8" fill="#eb001b"/><circle cx="29" cy="15" r="8" fill="#f79e1b"/><path d="M24 8.9a8 8 0 0 1 0 12.2 8 8 0 0 1 0-12.2z" fill="#ff5f00"/></svg></div>
+  Plată securizată prin <a href="https://www.creem.io" target="_blank" rel="noopener">Creem</a> (Merchant of Record). Prep. nu stochează datele cardului.<br>
+  Probleme cu plata? Scrie-ne pe Telegram <a href="https://t.me/prepadm">@prepadm</a> · Cash doar în Bălți<br>
+  <a href="https://prepmd.online/termeni-si-conditii.html">Acordul utilizatorului</a> · <a href="https://prepmd.online/politica-de-confidentialitate.html">Politica de confidențialitate</a>
+ </div>
+</div></div>
+<script src="config.js"></script>
+<script>
+(function(){
+ var A={python:["#e6edfb","#1e3fae",'<path d="M18 22l12 10-12 10"/><path d="M34 43h14"/>',"Python + Next Generation"],databases:["#ece8fa","#4a2fb0",'<ellipse cx="32" cy="20" rx="14" ry="5"/><path d="M18 20v24c0 2.8 6.3 5 14 5s14-2.2 14-5V20"/><path d="M18 32c0 2.8 6.3 5 14 5s14-2.2 14-5"/>',"Databases"],networking:["#e0f3ef","#0b6b60",'<path d="M32 20L19 43M32 20l13 23M22 45h20"/><circle cx="32" cy="19" r="4.5" fill="#0b6b60"/><circle cx="18" cy="45" r="4.5" fill="#0b6b60"/><circle cx="46" cy="45" r="4.5" fill="#0b6b60"/>',"Networking"],deviceConfig:["#e1f0f9","#0a5a85",'<rect x="12" y="16" width="40" height="26" rx="2"/><path d="M32 42v7M23 49h18"/><path d="M32 16v26M12 29h40"/>',"Device Configuration (Win 10 + 11)"],html5:["#fbeadf","#a8480f",'<rect x="11" y="16" width="42" height="32" rx="2"/><path d="M11 25h42"/><path d="M26 32l-6 5 6 5M38 32l6 5-6 5"/>',"HTML5 Application Development"]};
+ function tile(k){var a=A[k];return '<svg viewBox="0 0 64 64" width="38" height="38"><rect width="64" height="64" rx="14" fill="'+a[0]+'"/><g fill="none" stroke="'+a[1]+'" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">'+a[2]+'</g></svg>'}
+ var SP='<div class="ic spin"><svg viewBox="0 0 84 84"><circle class="ring" cx="42" cy="42" r="34"/><circle class="arc" cx="42" cy="42" r="34"/></svg></div>';
+ var OK='<div class="ic ok"><svg viewBox="0 0 84 84"><circle class="disc" cx="42" cy="42" r="40"/><path class="tick" d="M26 43l11 11 21-23"/></svg></div>';
+ var WN='<div class="ic warn"><svg viewBox="0 0 84 84"><circle class="disc" cx="42" cy="42" r="40"/><path class="mark" d="M42 24v24M42 58v1"/></svg></div>';
+ var home='<a class="btn" href="https://prepmd.online/">Intră în cont</a>';
+ var tg='<a class="btn alt" href="https://t.me/prepadm">Telegram @prepadm</a>';
+ var card=document.getElementById("card");
+ function show(h){card.innerHTML=h}
+ function steps(n){var t=["Plata a fost trimisă către Creem","Confirmarea plății ajunge la Prep.","Accesul apare în contul tău"];return '<ol class="steps">'+t.map(function(x,i){return '<li class="'+(i<n?'done':'')+'"><b>'+(i<n?'✓':i+1)+'</b><span>'+x+'</span></li>'}).join('')+'</ol>'}
+ function items(m){return '<div class="items">'+(m||[]).map(function(k){return A[k]?'<span class="it">'+tile(k)+A[k][3]+'</span>':''}).join('')+'</div>'}
+ var o=new URLSearchParams(location.search).get("o"),n=0;
+ if(!o){show(WN.replace('warn','warn')+'<h1>Pagina de plată Prep.</h1><p>Aici vezi starea comenzii după plată. Pentru a cumpăra, intră în contul tău și alege examenele.</p>'+home);return}
+ show(SP+'<h1>Confirmăm plata…</h1><p>Așteptăm confirmarea de la Creem. Durează, de obicei, câteva secunde. Nu închide pagina.</p>'+steps(1));
+ function poll(){fetch(SUPABASE_URL+"/functions/v1/order-status?o="+encodeURIComponent(o),{headers:{apikey:SUPABASE_ANON_KEY}}).then(function(r){return r.json()}).then(function(d){
+  if(d.status==="paid"){show(OK+'<h1>Plata a fost confirmată</h1><p>Mulțumim! Accesul la examenele tale este activ.</p>'+items(d.plan==="bundle"?["python","databases","networking","deviceConfig","html5"]:d.modules)+home+steps(3));return}
+  if(d.status==="refunded"){show(WN+'<h1>Comandă rambursată</h1><p>Plata a fost rambursată, iar accesul retras. Dacă este o greșeală, scrie-ne pe Telegram.</p>'+tg);return}
+  next()}).catch(next)}
+ function next(){if(++n>40){show(WN+'<h1>Încă așteptăm confirmarea</h1><p>Dacă ai plătit, accesul apare în cel mult câteva minute. Dacă nu apare, scrie-ne pe Telegram cu emailul contului.</p>'+home+tg+steps(2));return}setTimeout(poll,3000)}
+ poll();
+})();
+</script></body></html>

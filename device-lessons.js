@@ -92,7 +92,7 @@ screen.addEventListener('click',e=>{
  if(b.hasAttribute('data-home')){++openToken;stopMedia();if(typeof renderDashboard==='function')renderDashboard();showScreen('screen-dashboard');return;}
  if(!hasAccess()){stopMedia();showScreen('screen-dashboard');return;}
  if(b.hasAttribute('data-retry-load')){open();return;}
- if(b.hasAttribute('data-videos')){++openToken;stopMedia();baseOpenCourse('deviceConfig');courseEntry.hidden=false;return;}
+ if(b.hasAttribute('data-videos')){++openToken;stopMedia();const vk=(typeof allowedExams!=='undefined'&&allowedExams.includes('deviceConfig11'))?'deviceConfig11':'deviceConfig10';baseOpenCourse(vk);courseEntry.hidden=false;return;}
  if(b.hasAttribute('data-dl-theme')){if(typeof setTheme==='function')setTheme(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark');return;}
  if(!data)return;
  if(b.hasAttribute('data-ch-filter')){const selected=Number(b.dataset.chFilter);screen.querySelectorAll('[data-catalog-chapter]').forEach(el=>el.hidden=selected!==0&&Number(el.dataset.catalogChapter)!==selected);screen.querySelectorAll('[data-ch-filter]').forEach(el=>{const active=Number(el.dataset.chFilter)===selected;el.classList.toggle('is-active',active);el.setAttribute('aria-pressed',String(active));});return;}

@@ -389,6 +389,7 @@ $("#forgot-link").addEventListener("click", () => {
   const typed = $("#login-input").value.trim();
   switchAuth("forgot");
   if (typed.includes("@")) $("#forgot-email").value = typed;
+  else if (typed) $("#forgot-email").value = typed.toLowerCase() + "@" + LOGIN_DOMAIN;
 });
 $all("[data-auth-go]").forEach(b => b.addEventListener("click", () => switchAuth(b.dataset.authGo)));
 
@@ -400,7 +401,11 @@ $("#forgot-form").addEventListener("submit", async (e) => {
   const email = $("#forgot-email").value.trim().toLowerCase();
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { err.textContent = "Introdu o adresă de email validă."; err.hidden = false; return; }
   if (email.endsWith("@" + LOGIN_DOMAIN)) {
-    err.textContent = "Acest cont nu are o adresă de email reală. Contactează administratorul pe Telegram (@prepadm) pentru a-ți reseta parola.";
+    const uname = email.slice(0, email.length - LOGIN_DOMAIN.length - 1);
+    const tg = "https://t.me/prepadm?text=" + encodeURIComponent("Bună! Am uitat parola. Utilizatorul meu: " + uname);
+    err.innerHTML = "Contul <b></b> este creat doar cu nume de utilizator, fără email, deci parola nu poate fi trimisă pe email. Scrie-ne pe Telegram și o resetăm manual: <a target=\"_blank\" rel=\"noopener noreferrer\"><b>@prepadm</b></a>.";
+    err.querySelector("b").textContent = uname;
+    err.querySelector("a").href = tg;
     err.hidden = false; return;
   }
   btn.disabled = true;

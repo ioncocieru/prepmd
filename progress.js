@@ -78,13 +78,26 @@
     return n ? n.charAt(0).toUpperCase() + n.slice(1) : "Cursant";
   }
   const fullName = () => ((P.profile.last || "") + " " + (P.profile.first || "")).trim() || defaultName();
+  let gAvatar = "", gFor = null;
+  function loadGoogleAvatar() {
+    if (gFor === P.email) return;
+    gFor = P.email; gAvatar = "";
+    try {
+      sb.auth.getSession().then(({ data }) => {
+        const m = (data && data.session && data.session.user && data.session.user.user_metadata) || {};
+        const url = m.avatar_url || m.picture || "";
+        if (/^https:\/\//.test(url)) { gAvatar = url; ["#profile-btn-avatar", "#hello-avatar", "#profile-avatar"].forEach(s => paintAvatar($(s))); }
+      }).catch(() => {});
+    } catch (e) {}
+  }
   function paintAvatar(el) {
     if (!el) return;
-    const a = P.profile.avatar;
-    el.style.backgroundImage = a ? "url(" + a + ")" : "";   // fără poză proprie: imaginea implicită din CSS
+    const a = P.profile.avatar || gAvatar;   // poza aleasă de utilizator, altfel poza contului Google
+    el.style.backgroundImage = a ? "url(" + a + ")" : "";   // fără poză: imaginea implicită din CSS
     el.textContent = "";
   }
   function updateHeader() {
+    loadGoogleAvatar();
     $("#profile-btn-email").textContent = currentUserName || fullName();
     $("#welcome-title").textContent = "Bine ai revenit, " + fullName();
     ["#profile-btn-avatar", "#hello-avatar", "#profile-avatar"].forEach(s => paintAvatar($(s)));
@@ -403,7 +416,7 @@
           const sv = JSON.parse(localStorage.getItem("prep_lessons_v1_" + P.uid + "_deviceConfig") || "{}");
           rd = Object.keys(sv).filter((id) => id !== "_lastVisited" && sv[id] && sv[id].read === true).length;
         } catch (e) {}
-        box.innerHTML = bar("Întrebări parcurse", qa, q.total) + bar("Curs parcurs (lecții)", Math.min(21, rd), 21) + chips;
+        box.innerHTML = bar("Întrebări parcurse", qa, q.total) + bar("Curs parcurs (lecții)", Math.min(21, rd), 21) + (c.total ? bar("Curs vizionat", ca, c.total) : "") + chips;
       } else box.innerHTML = bar("Întrebări parcurse", qa, q.total) + (c.total ? bar("Curs vizionat", ca, c.total) : "") + chips;
       const actions = card.querySelector(".exam-card-actions");
       actions ? actions.before(box) : card.appendChild(box);
