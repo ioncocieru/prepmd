@@ -363,3 +363,68 @@ html.pay-on .manualonly{display:none!important}
 .mn-m{fill:#2f6bff;background:#2f6bff}.mn-e{fill:#16a085;background:#16a085}.mn-c{fill:#f5a524;background:#f5a524}
 .mn-legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;margin:4px 0 6px}.mn-legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
 .mn-rate{display:flex;align-items:center;gap:6px;font-size:13px}.mn-rate input{width:76px}
+/* Metode de achitare: variantă cu efecte */
+.pay-methods{position:relative}
+.pay-methods h3{position:relative;display:table;margin:0 auto 22px;padding-bottom:10px}
+.pay-methods h3:after{content:"";position:absolute;left:50%;bottom:0;width:44px;height:4px;border-radius:4px;background:#2f6bff;transform:translateX(-50%)}
+.pm-card{position:relative;overflow:hidden;padding:24px;gap:22px;border:1px solid #e3e8f2;box-shadow:0 1px 2px rgba(15,23,42,.04),0 14px 34px -18px rgba(15,23,42,.25);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,border-color .35s}
+.pm-card:before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:linear-gradient(90deg,#16a34a,#4ade80)}
+.pm-card.cardonly:before{background:linear-gradient(90deg,#1e3fae,#6ea0ff)}
+.pm-card:after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.7),transparent);transform:skewX(-18deg);transition:left .8s}
+.pm-card:hover{transform:translateY(-6px);border-color:#bcd0ff;box-shadow:0 2px 4px rgba(15,23,42,.05),0 28px 48px -20px rgba(47,107,255,.35)}
+.pm-card:hover:after{left:130%}
+.pm-art{position:relative;display:grid;place-items:center;aspect-ratio:1;border-radius:20px;background:radial-gradient(circle at 30% 25%,#f0fdf4,#dcfce7);padding:10px}
+.pm-card.cardonly .pm-art{background:radial-gradient(circle at 30% 25%,#eef3ff,#dbe6ff)}
+.pm-art svg{filter:drop-shadow(0 10px 12px rgba(15,23,42,.18));animation:pmFloat 4.5s ease-in-out infinite}
+.pm-card.cardonly .pm-art svg{animation-delay:-2s}
+@keyframes pmFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-7px) rotate(2deg)}}
+.pm-n{display:grid;place-items:center;position:static;width:26px;height:26px;border-radius:50%;background:#0f172a;color:#fff;font-size:12px;margin-bottom:8px}
+.pm-tx h4{font-size:21px;letter-spacing:-.02em}
+.pm-btn{display:inline-flex;align-items:center;gap:8px;padding:11px 16px;border-radius:12px;box-shadow:0 8px 18px -8px rgba(29,78,216,.7);transition:transform .2s,box-shadow .2s}
+.pm-btn:before{content:"";width:16px;height:16px;background:currentColor;-webkit-mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M21.5 3.5 2.6 10.8c-1 .4-1 1.3-.2 1.6l4.8 1.5 1.8 5.6c.2.6.5.7 1 .3l2.7-2.2 4.9 3.6c.9.5 1.5.2 1.7-.9l3-15.5c.3-1.3-.5-1.9-1.5-1.4zM8 13.5l9.6-6c.5-.3.9-.1.5.2L10.3 14.8l-.3 3.4z'/></svg>") center/contain no-repeat;mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M21.5 3.5 2.6 10.8c-1 .4-1 1.3-.2 1.6l4.8 1.5 1.8 5.6c.2.6.5.7 1 .3l2.7-2.2 4.9 3.6c.9.5 1.5.2 1.7-.9l3-15.5c.3-1.3-.5-1.9-1.5-1.4zM8 13.5l9.6-6c.5-.3.9-.1.5.2L10.3 14.8l-.3 3.4z'/></svg>") center/contain no-repeat}
+.pm-btn:hover{transform:translateY(-2px);box-shadow:0 14px 24px -8px rgba(29,78,216,.8)}
+.pm-badges span{background:#fff;border-radius:99px;padding:6px 12px;box-shadow:0 1px 2px rgba(15,23,42,.06);transition:transform .2s,border-color .2s}
+.pm-badges span:hover{transform:translateY(-2px);border-color:#2f6bff}
+@media(max-width:560px){.pm-card{padding:16px;gap:14px}.pm-tx h4{font-size:18px}}
+@media(prefers-reduced-motion:reduce){.pm-art svg{animation:none}.pm-card,.pm-card:after{transition:none}}
+/* Metode de achitare: stil sobru, premium */
+.pay-methods{max-width:980px}
+.pay-methods h3{font-size:34px;font-weight:700;letter-spacing:-.035em;margin:0 auto 6px;padding:0;display:block;text-align:center}
+.pay-methods h3:after{display:none}
+.pay-methods:before{content:"Alegi tu cum plătești. Accesul se activează imediat după confirmare.";display:block;order:-1;text-align:center;color:#6e7380;font-size:16px;margin:0 0 28px}
+.pm-grid{gap:20px}
+.pm-card{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:0;border:0;border-radius:28px;background:#f5f5f7;box-shadow:none;overflow:hidden;text-align:center}
+.pm-card:before,.pm-card:after{display:none}
+.pm-card:hover{transform:translateY(-4px);box-shadow:0 24px 50px -24px rgba(0,0,0,.28);border:0}
+.pm-art{order:2;aspect-ratio:auto;height:230px;border-radius:0;background:linear-gradient(180deg,#f5f5f7 0%,#ebebef 100%);padding:22px 0 0}
+.pm-card.cardonly .pm-art{background:linear-gradient(180deg,#f5f5f7 0%,#e9ecf3 100%)}
+.pm-art svg{height:100%;width:auto;max-width:92%;filter:none;animation:pmFloat 6s ease-in-out infinite}
+@keyframes pmFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.pm-tx{padding:34px 28px 6px}
+.pm-n{display:block;position:static;width:auto;height:auto;background:none;color:#6e7380;font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;margin:0 0 8px;border-radius:0}
+.pm-n:before{content:"Metoda "}
+.pm-tx h4{font-size:30px;font-weight:700;letter-spacing:-.035em;margin:0 0 10px;color:#1d1d1f}
+.pm-tx p{font-size:16px;line-height:1.5;color:#515154;margin:0 auto 18px;max-width:34ch}
+.pm-btn{background:#0071e3;border-radius:99px;padding:12px 22px;font-size:15px;box-shadow:none}
+.pm-btn:hover{background:#0077ed;transform:none;box-shadow:none}
+.pm-badges{justify-content:center;gap:8px;margin-bottom:4px}
+.pm-badges span{background:#fff;border:0;box-shadow:0 0 0 1px rgba(0,0,0,.08);color:#1d1d1f;font-weight:600;font-size:13px;padding:7px 14px}
+.pm-badges span:hover{transform:none;box-shadow:0 0 0 1px rgba(0,0,0,.08)}
+.pm-help{margin-top:22px;font-size:15px}
+@media(max-width:560px){.pay-methods h3{font-size:28px}.pm-card{display:flex;padding:0}.pm-art{height:190px}.pm-tx{padding:28px 20px 4px}.pm-tx h4{font-size:25px}.pm-tx p{font-size:15px}}
+.pay-methods{display:flow-root}.pay-methods:before{display:none}.pay-methods h3:after{display:block;content:"Alegi tu cum plătești. Accesul se activează imediat după confirmare.";position:static;transform:none;width:auto;height:auto;background:none;font-size:16px;font-weight:400;letter-spacing:0;color:#6e7380;margin:8px 0 26px}
+.pm-notes{position:relative;width:min(300px,78%);aspect-ratio:1.65;margin:12px auto 0}
+.pm-note{position:absolute;left:0;top:0;width:100%;border-radius:6px;box-shadow:0 14px 26px -10px rgba(0,0,0,.4),0 0 0 1px rgba(0,0,0,.06);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.pm-note.n2{transform:translate(18px,-14px) rotate(7deg);filter:brightness(.93)}.pm-note.n1{transform:rotate(-5deg)}
+.pm-card:hover .pm-note.n2{transform:translate(34px,-18px) rotate(11deg)}.pm-card:hover .pm-note.n1{transform:rotate(-7deg) translateX(-8px)}
+.pm-b{display:inline-flex;align-items:center;justify-content:center;min-width:64px;height:34px;padding:0 12px;border-radius:10px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.08);font-size:13px;font-weight:600;color:#1d1d1f}
+.pm-b img{height:18px;width:auto;display:block}
+.pm-badges span.pm-b{padding:0 12px;border-radius:10px}
+@media(max-width:560px){.pm-notes{width:74%}}
+.pm-btn{border:0;cursor:pointer;font-family:inherit;margin-top:6px}.pm-btn-d{background:#1d1d1f;margin-top:14px}.pm-btn-d:hover{background:#000}.pm-btn:after{content:"→";margin-left:2px;transition:transform .2s}.pm-btn:hover:after{transform:translateX(3px)}
+.pm-btn-d:before{display:none}
+.pm-art{flex:1 1 auto;align-items:end;min-height:230px}.pm-notes{margin-bottom:22px}
+.pm-b{min-width:0;height:48px;padding:0 14px;border-radius:12px}.pm-b img{height:30px;max-width:92px;object-fit:contain;mix-blend-mode:multiply}
+.pm-badges{gap:10px}
+@media(max-width:560px){.pm-b{height:42px;padding:0 10px}.pm-b img{height:24px;max-width:74px}}
+.pm-b img[src*="mastercard"]{height:36px}@media(max-width:560px){.pm-b img[src*="mastercard"]{height:30px}}
