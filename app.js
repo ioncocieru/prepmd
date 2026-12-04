@@ -763,12 +763,12 @@ function renderNoAccess(grid) {
       <div class="noaccess-icon">${LOCK_ICON}</div>
       <span class="noaccess-badge">Cont creat cu succes</span>
       <h2>Mai ai un singur pas</h2>
-      <p class="noaccess-lead">Alege modulele dorite și trimite selecția pe Telegram. După confirmarea achitării, activăm accesul.</p>
+      <p class="noaccess-lead">Alege examenele dorite. <span class="cardonly">Plătești cu cardul, iar accesul se activează automat.</span><span class="manualonly">Trimite selecția pe Telegram; după confirmarea achitării, activăm accesul.</span></p>
       <div id="noaccess-shop"></div>
       <div class="noaccess-actions">
         <button class="btn btn-primary" id="recheck-access-btn" type="button">Verifică accesul</button>
       </div>
-      <p class="noaccess-hint" id="recheck-hint" hidden>Încă nu ai primit acces. Dacă ai scris deja administratorului, mai așteaptă puțin.</p>
+      <p class="noaccess-hint" id="recheck-hint" hidden>Încă nu ai primit acces. Dacă ai plătit deja, mai așteaptă puțin sau scrie-ne pe Telegram @prepadm.</p>
     </section>`;
   const b = $("#recheck-access-btn");
   b.addEventListener("click", async () => {

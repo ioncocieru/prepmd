@@ -51,7 +51,7 @@
   const fan = () => ["python", "databases", "networking", "deviceConfig", "html5"].map(k => `<span class="sh-fan-i">${art(k, 44)}</span>`).join("");
 
   const markup = () => `
-    <ol class="sh-steps" aria-label="Pașii comenzii"><li class="is-on"><b>1</b>Alegi examenele</li><li><b>2</b>Plătești<span class="cardonly">&nbsp;cu cardul</span></li><li><b>3</b>Acces automat</li></ol>
+    <ol class="sh-steps" aria-label="Pașii comenzii"><li class="is-on"><b>1</b>Alegi examenele</li><li><b>2</b><span>Plătești<span class="cardonly"> cu cardul</span></span></li><li><b>3</b>Acces automat</li></ol>
     <div class="sh-layout">
       <div class="sh-left">
         <button type="button" class="sh-bundle" data-bundle>
