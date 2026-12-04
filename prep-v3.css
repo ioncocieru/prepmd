@@ -338,3 +338,4 @@ html.pay-on .manualonly{display:none!important}
 .sh-card{grid-template-columns:52px minmax(0,1fr) auto 28px}
 .sh-tx small{overflow-wrap:anywhere}
 .sh-inline .sh-pr{min-width:56px}
+.sh-cta-on{display:none}.sh-bundle.on .sh-cta-on{display:inline}.sh-bundle.on .sh-cta-off{display:none}

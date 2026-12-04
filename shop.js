@@ -57,7 +57,7 @@
         <button type="button" class="sh-bundle" data-bundle>
           <span class="sh-fan">${fan()}</span>
           <span class="sh-bundle-tx"><em>Recomandat pentru nota 10</em><strong>Pachet complet · toate cele 7 examene</strong><span class="sh-bundle-pr"><b class="sh-b-eur"></b><s class="sh-b-old"></s><small class="sh-b-lei"></small></span></span>
-          <span class="sh-bundle-cta">Alege pachetul</span>
+          <span class="sh-bundle-cta"><span class="sh-cta-off">Alege pachetul</span><span class="sh-cta-on">✓ Pachet ales · apasă pentru a anula</span></span>
         </button>
         <p class="sh-or">sau alege examenele separat</p>
         <div class="sh-grid">${MODS.map(m => `
@@ -129,8 +129,9 @@
     root.dataset.mounted = "1"; root.innerHTML = markup();
     root.addEventListener("click", async e => {
       const card = e.target.closest(".sh-card");
-      if (card && !card.disabled && !card.classList.contains("partial")) { const k = card.dataset.mod; chosen.has(k) ? chosen.delete(k) : chosen.add(k); paint(); return; }
+      if (card && !card.disabled && !card.classList.contains("partial")) { const k = card.dataset.mod; if (calc(sel().length).bundle) chosen = new Set([k]); else chosen.has(k) ? chosen.delete(k) : chosen.add(k); paint(); return; }
       if (card && card.classList.contains("partial")) { window.open(tgUrl(`Bună! Am deja o parte din acest examen și vreau să obțin restul: ${card.querySelector("strong").textContent}.\nEmailul contului meu: ${email()}`), "_blank", "noopener,noreferrer"); return; }
+      if (e.target.closest("[data-bundle]") && calc(sel().length).bundle) { chosen = new Set(); paint(); return; }   /* a doua apăsare pe pachet îl deselectează */
       if (e.target.closest(".sh-all,[data-bundle]")) { chosen = new Set(free().map(m => m.key)); paint(); return; }
       const pay = e.target.closest(".sh-pay");
       if (!pay) return;
