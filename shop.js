@@ -74,12 +74,11 @@
         <ul class="sh-lines"></ul>
         <div class="sh-reco" hidden></div>
         <div class="sh-total"><span class="sh-count">Alege cel puțin un examen</span><b class="sh-sum">0,00 €</b><span class="sh-lei"></span></div>
-        <label class="sh-consent cardonly"><input type="checkbox" class="sh-ok"><span>Sunt de acord cu <a href="termeni-si-conditii.html" target="_blank">Termenii</a> și cer activarea imediată a accesului digital. Știu că după plată nu se mai acordă rambursare.</span></label>
         <button type="button" class="sh-pay" disabled><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg><span class="sh-pay-t">Plătește cu cardul</span></button>
         <p class="sh-err" role="alert" hidden></p>
         <div class="sh-cards cardonly">${VISA}${MC}<span>Plată securizată prin Creem</span></div>
-        <ul class="sh-trust"><li>Accesul se activează automat, în câteva secunde</li><li class="cardonly">Datele cardului nu trec prin Prep.</li><li class="cardonly">Fără rambursare după activarea accesului</li><li>Totalul se calculează singur, într-o singură plată</li></ul>
-        <p class="sh-help">Plata cash este posibilă doar în Bălți. Ai o problemă? Scrie-ne pe Telegram: <a class="sh-tg" href="https://t.me/prepadm" target="_blank" rel="noopener noreferrer">@prepadm</a></p>
+        <ul class="sh-trust"><li>Accesul se activează automat, în câteva secunde</li><li class="cardonly">Datele cardului nu trec prin Prep.</li><li>Totalul se calculează singur, într-o singură plată</li></ul>
+        <p class="sh-help">Plata cash este posibilă doar în Bălți. Ai o problemă? Scrie-ne pe <a class="sh-tg" href="https://t.me/prepadm" target="_blank" rel="noopener noreferrer">Telegram</a> sau <a class="sh-tg" href="https://viber.me/37368011243" target="_blank" rel="noopener noreferrer">Viber</a>.</p>
       </aside>
     </div>`;
 
@@ -115,7 +114,7 @@
       root.querySelector(".sh-sum").textContent = eur(t.eur);
       root.querySelector(".sh-lei").textContent = n ? `${lei(t.lei)}` : "";
       const pay = root.querySelector(".sh-pay");
-      const ok = root.querySelector(".sh-ok"); pay.disabled = !n || (on && ok && !ok.checked);
+      pay.disabled = !n;
       root.querySelector(".sh-pay-t").textContent = on ? (n ? `Plătește ${eur(t.eur)} cu cardul` : "Plătește cu cardul") : "Continuă pe Telegram";
       const reco = root.querySelector(".sh-reco");
       if (n && n < 3 && fr >= 3) {
@@ -134,7 +133,6 @@
       if (card && card.classList.contains("partial")) { window.open(tgUrl(`Bună! Am deja o parte din acest examen și vreau să obțin restul: ${card.querySelector("strong").textContent}.\nEmailul contului meu: ${email()}`), "_blank", "noopener,noreferrer"); return; }
       if (e.target.closest("[data-bundle]") && calc(sel().length).bundle) { chosen = new Set(); paint(); return; }   /* a doua apăsare pe pachet îl deselectează */
       if (e.target.closest(".sh-all,[data-bundle]")) { chosen = new Set(free().map(m => m.key)); paint(); return; }
-      if (e.target.closest(".sh-ok")) { paint(); return; }
       const pay = e.target.closest(".sh-pay");
       if (!pay) return;
       const on = typeof window.prepPayEnabled === "function" && window.prepPayEnabled();
