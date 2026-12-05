@@ -32,3 +32,44 @@ html{scroll-behavior:smooth}
 /* certificate mini în carduri */
 #screen-landing .pl-art .pl-cert{display:block;width:92%;height:auto;background:#fff;border-radius:3px;box-shadow:0 1px 0 rgba(0,0,0,.05),0 14px 26px -12px rgba(20,33,61,.45);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
 #screen-landing .pl-ex:hover .pl-art .pl-cert{transform:translateY(-4px) rotate(-1deg) scale(1.03)}
+/* ghid: ecrane noi în telefon */
+.pl-pays,.pl-pay3{padding:52px 16px 16px;background:#f4f6fb;text-align:left}
+.pl-pays.on,.pl-pay3.on{display:flex;flex-direction:column;gap:10px}
+.pl-st{display:block;font:700 16px "IBM Plex Sans",system-ui,sans-serif;margin-bottom:6px;color:#14213d}
+.pl-opt{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid #e3e8ef;border-radius:14px;padding:14px}
+.pl-opt b{display:block;font-size:15px}.pl-opt small{display:block;color:#6b7690;font-size:11.5px;margin-top:2px;line-height:1.3}
+.pl-oi{flex:none;width:42px;height:42px;border-radius:12px;display:grid;place-items:center}.pl-oi svg{width:24px;height:24px}
+.pl-oi.cash{background:#e3f5ea;color:#15803d}.pl-oi.card{background:#e6edff;color:#1f4bd8}
+.pl-blk{background:#fff;border:1px solid #e3e8ef;border-radius:14px;padding:14px}
+.pl-blk em{font:600 11px "IBM Plex Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:#6b7690;font-style:normal}
+.pl-blk p{margin:6px 0 10px;font-size:14px}.pl-blk p b{font-size:17px;color:#14213d}
+.pl-ctr{display:flex;gap:8px}.pl-ctr span{flex:1;text-align:center;color:#fff;font:600 13px sans-serif;padding:10px 0;border-radius:99px}.pl-ctr .tg{background:#229ed9}.pl-ctr .vb{background:#7360f2}
+.pl-blk ol{margin:8px 0 0;padding-left:18px;font-size:13.5px;line-height:1.7;color:#2c3550}
+.pl-qs>img{display:block;width:100%;height:auto}
+.pl-tb b{color:inherit;font-weight:700}
+/* ecran „Plătești și primești acces" */
+.pl-pay3.on{gap:9px}
+.pl-pay3 .pl-blk{padding:11px 12px;border-radius:16px;box-shadow:0 8px 18px -14px rgba(20,33,61,.5)}
+.pl-bh{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.pl-bn{font:700 14px "IBM Plex Sans",system-ui,sans-serif;color:#14213d}
+.pl-bt{font:600 10.5px "IBM Plex Sans",system-ui,sans-serif;padding:3px 8px;border-radius:99px}
+.pl-cash .pl-bn:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#16a34a;margin-right:7px}
+.pl-cardb .pl-bn:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#1f4bd8;margin-right:7px}
+.pl-cash .pl-bt{background:#e3f5ea;color:#15803d}.pl-cardb .pl-bt{background:#e6edff;color:#1f4bd8}
+.pl-bm{display:flex;align-items:center;gap:12px;margin-bottom:9px}
+.pl-bm small{display:block;font-size:11px;color:#6b7690}.pl-bm strong{display:block;font-size:19px;letter-spacing:-.02em;color:#14213d}
+.pl-bills{position:relative;flex:none;width:78px;height:50px}
+.pl-bills img{position:absolute;left:0;top:0;width:70px;border-radius:3px;box-shadow:0 5px 10px -4px rgba(0,0,0,.4)}
+.pl-bills img:first-child{transform:translate(8px,-4px) rotate(7deg);filter:brightness(.94)}.pl-bills img:last-child{transform:rotate(-5deg) translateY(4px)}
+.pl-mc{flex:none;width:74px;height:auto;filter:drop-shadow(0 6px 8px rgba(0,0,0,.25));transform:rotate(-5deg)}
+.pl-cardb ol{margin:0;padding-left:16px;font-size:12px;line-height:1.55;color:#2c3550}
+.pl-logos{display:flex;gap:5px}.pl-logos img{flex:1;min-width:0;height:26px;object-fit:contain;background:#fff;border:1px solid #e3e8ef;border-radius:7px;padding:3px 4px}
+.pl-ctr span{padding:8px 0}
+.pl-pay3.on{gap:12px;justify-content:center;padding-bottom:26px}
+.pl-pay3 .pl-blk{padding:16px 15px}
+.pl-bills{width:104px;height:66px}.pl-bills img{width:92px}
+.pl-mc{width:100px}.pl-bm{gap:14px;margin-bottom:12px}
+.pl-bm strong{font-size:21px}.pl-cardb ol{font-size:13px;line-height:1.65}
+.pl-logos img{height:30px}.pl-ctr span{padding:10px 0;font-size:14px}
+.pl-bm strong{font-size:18px}.pl-mc{width:80px}.pl-bills{width:92px;height:60px}.pl-bills img{width:80px}.pl-bm{gap:10px}
+.pl-cardb ol{font-size:12px;line-height:1.6;white-space:nowrap}.pl-pay3 .pl-blk{padding:14px 13px}

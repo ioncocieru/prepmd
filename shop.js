@@ -78,7 +78,7 @@
         <p class="sh-err" role="alert" hidden></p>
         <div class="sh-cards cardonly">${VISA}${MC}<span>Plată securizată prin Creem</span></div>
         <ul class="sh-trust"><li>Accesul se activează automat, în câteva secunde</li><li class="cardonly">Datele cardului nu trec prin Prep.</li><li>Totalul se calculează singur, într-o singură plată</li></ul>
-        <p class="sh-help">Plata cash este posibilă doar în Bălți. Ai o problemă? Scrie-ne pe <a class="sh-tg" href="https://t.me/prepadm" target="_blank" rel="noopener noreferrer">Telegram</a> sau <a class="sh-tg" href="https://viber.me/37368011243" target="_blank" rel="noopener noreferrer">Viber</a>.</p>
+        <p class="sh-help">Plata cash este posibilă doar în Bălți. Ai o problemă? Scrie-ne pe <a class="sh-tg" href="https://t.me/prepadm" target="_blank" rel="noopener noreferrer"><b>@prepadm</b></a> sau <a class="sh-tg" href="https://viber.me/37368011243" target="_blank" rel="noopener noreferrer"><b>Viber</b></a>.</p>
       </aside>
     </div>`;
 

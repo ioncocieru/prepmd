@@ -572,7 +572,7 @@ $("#phone-form").addEventListener("submit", async e => {
   } catch (error) { err.textContent = "Datele nu au putut fi salvate. Încearcă din nou. " + (error.message || ""); err.hidden = false; }
   finally { btn.disabled = false; $("#phone-cancel").disabled = false; }
 });
-$("#phone-signout").addEventListener("click", async () => { await sb.auth.signOut(); allowedExams = []; showScreen("screen-login"); });
+$("#phone-signout").addEventListener("click", () => { allowedExams = []; showScreen("screen-login"); sb.auth.signOut({ scope: "local" }).catch(() => {}); });
 
 $("#register-form").addEventListener("submit", async (e) => {
   e.preventDefault();
@@ -668,10 +668,11 @@ document.querySelectorAll("[data-oauth]").forEach(btn => btn.addEventListener("c
   if (error) { btn.disabled = false; if (err) { err.textContent = "Nu am putut începe autentificarea: " + error.message; err.hidden = false; } }
 }));
 
-$("#logout-btn").addEventListener("click", async () => {
-  await sb.auth.signOut();
+// Ieșirea e instantanee: ecranul se schimbă imediat, sesiunea locală se șterge în fundal (fără așteptarea rețelei).
+$("#logout-btn").addEventListener("click", () => {
   allowedExams = [];
   showScreen("screen-login");
+  sb.auth.signOut({ scope: "local" }).catch(() => {});
 });
 
 // păstrează sesiunea la reîncărcarea paginii
