@@ -73,3 +73,28 @@ html{scroll-behavior:smooth}
 .pl-logos img{height:30px}.pl-ctr span{padding:10px 0;font-size:14px}
 .pl-bm strong{font-size:18px}.pl-mc{width:80px}.pl-bills{width:92px;height:60px}.pl-bills img{width:80px}.pl-bm{gap:10px}
 .pl-cardb ol{font-size:12px;line-height:1.6;white-space:nowrap}.pl-pay3 .pl-blk{padding:14px 13px}
+/* ecran întrebare pe tot telefonul */
+.pl-screen.pl-qs{padding:0;background:#16202f}
+.pl-screen.pl-qs.on{display:block}
+.pl-screen.pl-qs>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center;margin:0}
+.pl-phone .pl-sb:has(~ .pl-qs.on){background:#16202f;color:#fff}
+.pl-phone .pl-sb:has(~ .pl-qs.on) .pl-sbi u{background:#fff}
+/* pachet complet: argument vizual */
+.bp{margin:6px 0 14px;display:grid;gap:10px}
+.bp-top{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:14px;background:#0f1b33;color:#fff}
+.bp-big{font:700 52px/1 "IBM Plex Sans",system-ui,sans-serif;letter-spacing:-.04em;color:#f0a92e}
+.bp-tx{font-size:15px;line-height:1.35;color:#d7dfef}.bp-tx b{color:#fff;font-size:17px}
+.bp-save{display:flex;align-items:center;gap:9px;padding:11px 14px;border-radius:12px;background:#e3f5ea;color:#116b35;font:700 16px "IBM Plex Sans",system-ui,sans-serif}
+.bp-save svg{width:20px;height:20px;flex:none;background:#16a34a;color:#fff;border-radius:50%;padding:3px}
+.bp-swap{display:flex;align-items:flex-start;gap:9px;padding:10px 12px;border-radius:12px;border:1px dashed #c4cde0;font-size:13.5px;line-height:1.4;color:#44506b}
+.bp-swap svg{width:18px;height:18px;flex:none;color:#1f4bd8;margin-top:1px}
+/* același argument în fereastra de plată */
+.sh-bundle-why{display:grid!important;gap:7px;margin:6px 0 10px!important}
+.sh-why-a{font-size:14px;color:#dbe4f7}.sh-why-a b{color:#f0a92e;font-size:18px}
+.sh-why-s{display:inline-block;justify-self:start;padding:5px 11px;border-radius:99px;background:#16a34a;color:#fff;font-weight:700;font-size:13.5px}
+.sh-why-w{font-size:12.5px;color:#aebbd8}
+/* final */
+#screen-landing .pl-final h2{line-height:1.12}
+.pl-final .pl-ten{font-style:normal;background:linear-gradient(transparent 60%,rgba(240,169,46,.9) 60% 92%,transparent 92%);color:#fff;padding:0 .12em;white-space:nowrap}
+.pl-screen.pl-qs>img{top:34px;height:calc(100% - 34px);object-fit:fill}
+.pl-best .bp-swap{color:#d4ddf2;border-color:rgba(255,255,255,.28)}.pl-best .bp-swap svg{color:#8fb0ff}.pl-best .bp-top{background:rgba(255,255,255,.08)}

@@ -56,7 +56,7 @@
       <div class="sh-left">
         <button type="button" class="sh-bundle" data-bundle>
           <span class="sh-fan">${fan()}</span>
-          <span class="sh-bundle-tx"><em>Recomandat pentru nota 10</em><strong>Pachet complet · 7 examene</strong><span class="sh-bundle-why">În loc de ~3 necesare. Economisești ≈ 500 lei și poți schimba modulul oricând (nu-ți place Python? treci pe HTML5).</span><span class="sh-bundle-pr"><b class="sh-b-eur"></b><s class="sh-b-old"></s><small class="sh-b-lei"></small></span></span>
+          <span class="sh-bundle-tx"><em>Recomandat pentru nota 10</em><strong>Pachet complet · 7 examene</strong><span class="sh-bundle-why"><span class="sh-why-a"><b>7</b> examene în loc de <b>3</b> necesare</span><span class="sh-why-s">✓ Economisești ≈ 500 lei</span><span class="sh-why-w">↔ Poți schimba oricând modulul (Python → HTML5)</span></span><span class="sh-bundle-pr"><b class="sh-b-eur"></b><s class="sh-b-old"></s><small class="sh-b-lei"></small></span></span>
           <span class="sh-bundle-cta"><span class="sh-cta-off">Alege pachetul</span><span class="sh-cta-on">✓ Pachet ales · apasă pentru a anula</span></span>
         </button>
         <p class="sh-or">sau alege examenele separat</p>
