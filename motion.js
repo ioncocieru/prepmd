@@ -2,9 +2,6 @@
 (function(){
  const root=document.querySelector('#screen-landing .pl');if(!root)return;
  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
- const bar=document.createElement('div');bar.className='mo-bar';root.appendChild(bar);
- let t=false;const f=()=>{t=false;const h=document.documentElement.scrollHeight-innerHeight;bar.style.setProperty('--sp',h>0?Math.min(1,scrollY/h):0)};
- addEventListener('scroll',()=>{if(!t){t=true;requestAnimationFrame(f)}},{passive:true});f();
  if(still)return;
  [['.pl-exams',' .pl-ex'],['.pl-plans',' .pl-plan'],['.pm-grid',' .pm-card'],['.pl-stats',' li']].forEach(([c,s])=>{
   root.querySelectorAll(c).forEach(box=>box.querySelectorAll(s.trim()).forEach((el,i)=>el.style.setProperty('--fd',(i*90)+'ms')));
