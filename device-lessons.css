@@ -60,3 +60,20 @@
 .dl-screen .dl-sidebar .dl-storage{font-size:14px;line-height:1.65}
 [data-theme="dark"] .dl-screen{--dl-accent:#8fb4ff;--dl-soft:rgba(143,180,255,.09)}
 [data-theme="dark"] .dl-course-heading .dl-kicker,[data-theme="dark"] .dl-continue>div>span,[data-theme="dark"] .dl-syllabus-chapter>header>span{color:var(--dl-accent)}
+
+/* Liste și tabele reconstruite în textul integral */
+.dl-original-rich>.dl-list,.dl-original-rich .dl-list{margin:0 0 20px;padding-left:1.35em}
+.dl-original-rich .dl-list li{margin:0 0 .55em;line-height:1.85}
+.dl-original-rich .dl-list ul,.dl-original-rich .dl-list ol{margin:.5em 0 .2em;padding-left:1.25em}
+.dl-source-table th[scope=row]{background:transparent;font-weight:600;color:var(--text)}
+.dl-source-table th[scope=rowgroup]{background:var(--dl-soft);vertical-align:middle}
+.dl-source-table code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em;padding:1px 6px;border-radius:5px;background:var(--dl-soft);white-space:nowrap}
+.dl-source-table.dl-matrix td{text-align:center;font-weight:600;color:var(--accent,#2f6bff);min-width:64px}
+.dl-source-table.dl-matrix th{text-align:center}
+.dl-source-table.dl-matrix th:first-child,.dl-source-table.dl-matrix th[scope=row]{text-align:left}
+.dl-source-table td ol{margin:0;padding-left:1.2em}
+.dl-source-table td ol li{margin:0 0 .35em}
+.dl-original-reader,.dl-original-reader *{-webkit-user-select:none;user-select:none}
+.dl-source-table table:has(tr>*:nth-child(6)){min-width:1120px}
+.dl-source-table table:has(tr>*:nth-child(6)) td,.dl-source-table table:has(tr>*:nth-child(6)) th{min-width:130px;word-break:normal;overflow-wrap:normal;hyphens:none}
+.dl-source-table th[scope=row]{min-width:120px;word-break:normal;overflow-wrap:normal}
